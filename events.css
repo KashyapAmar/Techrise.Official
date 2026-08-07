@@ -1,0 +1,132 @@
+@import url("common.css");
+
+:root {
+    --glow-color: #22D3EE;
+}
+
+/* -------- upcoming event highlight card -------- */
+.upcoming{
+    width: 90%;
+    max-width: 700px;
+    margin: 140px auto 40px;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(124,92,252,0.30), transparent 55%),
+        radial-gradient(circle at 90% 90%, rgba(34,211,238,0.20), transparent 55%),
+        var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    padding: 50px 34px;
+    text-align: center;
+}
+.upcoming .eyebrow{
+    justify-content: center;
+}
+.upcoming h1{
+    font-size: clamp(20px, 4vw, 26px);
+    color: var(--text);
+    margin-bottom: 16px;
+}
+.upcoming h5{
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 30px;
+    line-height: 1.6em;
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+.glowing-btn {
+    position: relative;
+    color: var(--glow-color);
+    cursor: pointer;
+    padding: 0.6em 1.3em;
+    border: 0.12em solid var(--glow-color);
+    border-radius: 999px;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 1.1em;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    box-shadow: inset 0px 0px 0.5em 0px var(--glow-color), 0px 0px 0.5em 0px var(--glow-color);
+    animation: border-flicker 3s linear infinite;
+}
+.glowing-txt {
+    text-shadow: 0 0 0.125em hsl(0 0% 100% / 0.3), 0 0 0.45em var(--glow-color);
+}
+.faulty-letter {
+    opacity: 0.7;
+}
+.glowing-btn:hover {
+    color: #04141a;
+    text-shadow: none;
+    background: var(--glow-color);
+    animation: none;
+}
+
+@keyframes border-flicker {
+    0%{opacity:.85;} 50%{opacity:1;} 100%{opacity:.85;}
+}
+@media only screen and (max-width: 600px) {
+    .glowing-btn{ font-size: 0.9em; letter-spacing: 0.14em; }
+}
+
+/* -------- past-event cards -------- */
+.facilities{
+    width: 90%;
+    max-width: 1200px;
+    margin: 70px auto 100px;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+.facilities-col{
+    flex-basis: 30%;
+    min-width: 280px;
+    max-width: 360px;
+    border-radius: 14px;
+    margin-bottom: 5%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+.facilities-col:hover{
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 16px 36px rgba(34,211,238,0.16);
+}
+.facilities-col img{
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+.facilities-col p{
+    padding: 16px;
+    color: var(--muted);
+    font-size: 13.5px;
+}
+.facilities-col h2{
+    margin: 18px 16px 6px;
+    text-align: left;
+    color: var(--text);
+    font-size: 17px;
+    font-family: var(--font-display);
+}
+.facilities-col h3{
+    margin: 0 16px 10px;
+    text-align: left;
+    color: var(--cyan);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+}
+.facilities-col .glowing-btn{
+    margin: 0 16px 24px;
+    font-size: 0.85em;
+    letter-spacing: 0.14em;
+}

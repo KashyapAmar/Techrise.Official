@@ -1,0 +1,731 @@
+/* ==========================================================================
+   COMMON.CSS — Techrise Visionaries design system
+   Palette:  #0A0E17 base | #131A2A surface | #7C5CFC violet | #22D3EE cyan
+             #FFB84D amber | #EDEFF7 text | #8A93A8 muted
+   Type:     Space Grotesk (display) / Inter (body) / JetBrains Mono (labels)
+   Signature: dot-grid backdrop + glowing circuit-trace section dividers
+   ========================================================================== */
+
+:root{
+    --bg:        #0A0E17;
+    --surface:   #131A2A;
+    --surface-2: #1B2338;
+    --line:      #2A3350;
+    --violet:    #7C5CFC;
+    --cyan:      #22D3EE;
+    --amber:     #FFB84D;
+    --text:      #EDEFF7;
+    --muted:     #8A93A8;
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+body{
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    width: 100%;
+    /* dot-grid backdrop — replaces the old photo background */
+    background-image:
+        radial-gradient(circle at 18% 15%, rgba(124,92,252,0.16), transparent 42%),
+        radial-gradient(circle at 84% 60%, rgba(34,211,238,0.12), transparent 45%),
+        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: auto, auto, 26px 26px;
+    background-position: 0 0, 0 0, 0 0;
+    background-attachment: fixed;
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1,h2,h3,h4{
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+}
+h1{
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+}
+h3{
+    text-align: center;
+    font-weight: 600;
+    margin: 10px 0;
+    color: var(--cyan);
+}
+p{
+    color: var(--muted);
+    margin: 6px;
+    line-height: 1.7;
+    font-weight: 300;
+}
+a{
+    color: inherit;
+}
+
+/* -------------------- eyebrow / mono labels (signature type detail) -------------------- */
+.eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.eyebrow::before{
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--cyan);
+    display: inline-block;
+}
+
+/* -------------------- NAV -------------------- */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    padding: 14px 20px;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(9, 12, 20, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(124,92,252,0.18);
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+nav a img{
+    width: 120px;
+    filter: drop-shadow(0 0 10px rgba(124,92,252,0.35));
+}
+.nav-links{
+    flex: 1;
+    text-align: right;
+}
+.nav-links ul{
+    list-style: none;
+}
+.nav-links ul li{
+    list-style: none;
+    display: inline-block;
+    padding: 8px 12px 0px 30px;
+    position: relative;
+}
+.nav-links ul li a{
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+.nav-links ul li a:hover{
+    color: var(--cyan);
+}
+.nav-links ul li::after{
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--cyan));
+    display: block;
+    margin: auto;
+    transition: 0.35s;
+    border-radius: 2px;
+}
+.nav-links ul li:hover::after{
+    width: 100%;
+}
+nav .fa{
+    display: none;
+}
+
+/* -------------------- MOBILE MENU BUTTONS (self-contained, no icon-font dependency) -------------------- */
+.menu-toggle{
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0 6px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 2001;
+}
+.menu-toggle span{
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    margin: 2.5px 0;
+}
+.menu-close{
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px 10px;
+    align-self: flex-end;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+    padding-left: 30px;
+}
+.dropdown > a{
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: rgba(19,26,42,0.97);
+    border: 1px solid var(--line);
+    min-width: 180px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 5;
+}
+.dropdown-content a {
+    color: var(--text);
+    padding: 12px 18px;
+    text-decoration: none;
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    border-left: 2px solid transparent;
+    transition: 0.2s;
+}
+.dropdown-content a:hover {
+    background-color: rgba(124,92,252,0.12);
+    border-left: 2px solid var(--violet);
+    color: var(--cyan);
+}
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* -------------------- HEADERS -------------------- */
+.header{
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 22% 28%, rgba(124,92,252,0.28), transparent 46%),
+        radial-gradient(circle at 78% 68%, rgba(34,211,238,0.20), transparent 48%),
+        var(--bg);
+    overflow: hidden;
+}
+.header::before{
+    /* circuit trace overlay */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%237C5CFC' stroke-opacity='0.10' stroke-width='1.4'%3E%3Cpath d='M0 60 H80 V20 H240'/%3E%3Cpath d='M0 160 H60 V220 H240'/%3E%3Cpath d='M120 0 V80 H240'/%3E%3Ccircle cx='80' cy='20' r='3' fill='%237C5CFC' stroke='none'/%3E%3Ccircle cx='60' cy='220' r='3' fill='%2322D3EE' stroke='none'/%3E%3Ccircle cx='120' cy='80' r='3' fill='%2322D3EE' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    opacity: 0.7;
+    pointer-events: none;
+}
+.sub-header{
+    min-height: 46vh;
+    width: 100%;
+    position: relative;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(124,92,252,0.30), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(34,211,238,0.20), transparent 50%),
+        var(--bg);
+    background-position: center;
+    text-align: center;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 90px;
+    border-bottom: 1px solid rgba(124,92,252,0.18);
+}
+.sub-header h1 {
+    font-size: clamp(30px, 6vw, 54px);
+    color: var(--text);
+    padding: 0 20px;
+    text-shadow: 0 0 40px rgba(124,92,252,0.45);
+}
+.sub-header p{
+    color: var(--muted);
+    max-width: 700px;
+    margin: 12px auto 0;
+}
+
+.text-box{
+    width: 90%;
+    max-width: 780px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+.text-box .eyebrow{
+    justify-content: center;
+}
+.text-box h1{
+    font-size: clamp(30px, 6.4vw, 64px);
+    color: #fff;
+    line-height: 1.08;
+    text-shadow: 0 0 60px rgba(124,92,252,0.45);
+}
+.text-box h2{
+    font-family: var(--font-display);
+    font-size: clamp(14px, 3vw, 22px);
+    color: var(--cyan);
+    margin-top: 14px;
+    font-weight: 500;
+}
+.text-box p{
+    margin: 14px auto 36px;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 520px;
+}
+.text-box img{
+    height: 120px;
+    width: 120px;
+    margin: 0 auto 20px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(124,92,252,0.4));
+}
+.hero-actions{
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-btn{
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 13px 32px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.03);
+    position: relative;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: 0.3s ease;
+}
+.hero-btn:hover{
+    border-color: var(--violet);
+    background: rgba(124,92,252,0.14);
+    box-shadow: 0 0 24px rgba(124,92,252,0.35);
+    transform: translateY(-2px);
+}
+.hero-btn.primary{
+    background: linear-gradient(120deg, var(--violet), #5B3FE0);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 28px rgba(124,92,252,0.35);
+}
+.hero-btn.primary:hover{
+    box-shadow: 0 10px 34px rgba(124,92,252,0.55);
+    transform: translateY(-2px);
+}
+
+/* -------------------- GENERIC ROW / GRID -------------------- */
+.row{
+    margin-top: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 26px;
+}
+
+/* -------------------- CIRCUIT DIVIDER (signature element) -------------------- */
+.circuit-divider{
+    position: relative;
+    width: 100%;
+    height: 90px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+.circuit-divider svg{
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+.circuit-divider .trace{
+    fill: none;
+    stroke: url(#traceGradient);
+    stroke-width: 1.6;
+    stroke-dasharray: 6 10;
+    animation: traceFlow 6s linear infinite;
+    opacity: 0.75;
+}
+.circuit-divider .node{
+    fill: var(--cyan);
+    filter: drop-shadow(0 0 6px var(--cyan));
+    animation: nodePulse 2.4s ease-in-out infinite;
+}
+.circuit-divider .node.alt{
+    fill: var(--violet);
+    filter: drop-shadow(0 0 6px var(--violet));
+    animation-delay: 1.1s;
+}
+@keyframes traceFlow{
+    to{ stroke-dashoffset: -160; }
+}
+@keyframes nodePulse{
+    0%, 100%{ opacity: 0.55; r: 3; }
+    50%{ opacity: 1; r: 4.5; }
+}
+
+/* -------------------- SECTION LABEL -------------------- */
+.section-label{
+    text-align: center;
+}
+.section-label h1{
+    font-size: clamp(26px, 4.5vw, 40px);
+}
+.section-label p{
+    max-width: 560px;
+    margin: 10px auto 0;
+}
+
+/* -------------------- FOOTER / CONTACT -------------------- */
+.contact11{
+    position: relative;
+    min-height: auto;
+    padding: 60px 5% 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 60px;
+}
+.contact11 .content11{
+    max-width: 800px;
+    text-align: center;
+}
+.contact11 .content11 h2{
+    font-family: var(--font-display);
+    font-size: clamp(1.8em, 5vw, 2.8em);
+    color: var(--text);
+    font-weight: 700;
+}
+.contact11 h2{
+    text-align: left;
+    margin-left: 6px;
+    color: var(--cyan);
+}
+.container11{
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+    margin-top: 30px;
+}
+.container11 .contactInfo11{
+    width: 45%;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+}
+.container11 .contactInfo11 .box{
+    position: relative;
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.container11 .contactInfo11 .box .icon{
+    min-width: 52px;
+    height: 52px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4em;
+    color: var(--cyan);
+    border-radius: 50%;
+    transition: 0.3s;
+}
+.container11 .contactInfo11 .box:hover .icon{
+    background: var(--violet);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(124,92,252,0.5);
+}
+.container11 .contactInfo11 .box .text{
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    font-size: 1em;
+    font-weight: 300;
+    text-align: left;
+}
+.container11 .contactInfo11 .box .text h2{
+    font-weight: 600;
+    font-size: 1.05em;
+    color: var(--cyan);
+    margin: 0;
+}
+.container11 .contactInfo11 .box .text p{
+    color: var(--muted);
+    margin: 2px 0;
+}
+.container11 .contactInfo11 .txt{
+    color: var(--text);
+    margin-top: 30px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-left: 12px;
+    border-left: 3px solid var(--violet);
+}
+.sci{
+    position: relative;
+    display: flex;
+    gap: 20px;
+    margin: 16px 0 0;
+    list-style: none;
+}
+.sci li a{
+    color: var(--muted);
+    font-size: 1.5em;
+    transition: 0.3s;
+}
+.sci li a:hover{
+    color: var(--cyan);
+    transform: translateY(-3px);
+    display: inline-block;
+}
+.container11 .contactForm11{
+    position: relative;
+    width: 40%;
+    min-width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    min-height: 100px;
+    padding: 36px;
+    border-radius: 14px;
+}
+.container11 .contactForm11 h2{
+    font-family: var(--font-display);
+    font-size: 1.6em;
+    color: var(--text);
+    font-weight: 600;
+}
+.container11 .contactForm11 .inputBox{
+    position: relative;
+    width: 100%;
+    margin-top: 22px;
+}
+.container11 .contactForm11 .inputBox input,
+.container11 .contactForm11 .inputBox textarea{
+    width: 100%;
+    padding: 8px 0;
+    font-family: var(--font-body);
+    font-size: 1em;
+    margin: 10px 0;
+    border: none;
+    border-bottom: 2px solid var(--line);
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: var(--text);
+}
+.container11 .contactForm11 .inputBox input:focus,
+.container11 .contactForm11 .inputBox textarea:focus{
+    border-bottom-color: var(--cyan);
+}
+.container11 .contactForm11 .inputBox span{
+    position: absolute;
+    left: 0;
+    top: 16px;
+    pointer-events: none;
+    font-size: 1em;
+    color: var(--muted);
+    transition: 0.3s;
+}
+.container11 .contactForm11 .inputBox input:focus ~ span,
+.container11 .contactForm11 .inputBox textarea:focus ~ span,
+.container11 .contactForm11 .inputBox input:valid ~ span,
+.container11 .contactForm11 .inputBox textarea:valid ~ span{
+    color: var(--cyan);
+    font-size: 0.8em;
+    transform: translateY(-20px);
+}
+.container11 .contactForm11 .inputBox input[type="submit"]{
+    width: auto;
+    background: linear-gradient(120deg, var(--violet), #5B3FE0);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 11px 30px;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    border-radius: 999px;
+    transition: 0.3s;
+}
+.container11 .contactForm11 .inputBox input[type="submit"]:hover{
+    box-shadow: 0 8px 24px rgba(124,92,252,0.5);
+    transform: translateY(-2px);
+}
+.form-note{
+    font-size: 0.75em;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* -------------------- BACK TO TOP -------------------- */
+#backToTop{
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: linear-gradient(120deg, var(--violet), var(--cyan));
+    color: #fff;
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    box-shadow: 0 6px 20px rgba(124,92,252,0.5);
+    transition: transform 0.25s ease;
+}
+#backToTop:hover{
+    transform: translateY(-3px);
+}
+#backToTop.show{
+    display: flex;
+}
+
+/* -------------------- FOCUS STATES (accessibility) -------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible{
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* ==========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================== */
+@media (max-width: 1024px){
+    .container11 .contactInfo11,
+    .container11 .contactForm11{
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px){
+    .menu-toggle{
+        display: flex;
+    }
+    .menu-close{
+        display: block;
+    }
+    .nav-links{
+        position: fixed;
+        background: rgba(10,14,23,0.98);
+        border-left: 1px solid var(--line);
+        height: 100vh;
+        width: 230px;
+        top: 0;
+        right: -230px;
+        text-align: left;
+        z-index: 2000;
+        transition: 0.4s;
+        padding-top: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+    .nav-links ul li{
+        display: block;
+        padding: 12px 24px;
+    }
+    .nav-links ul{
+        padding: 10px;
+    }
+    .dropdown{
+        padding-left: 0;
+        display: block;
+    }
+    .dropdown-content{
+        position: static;
+        box-shadow: none;
+        background: rgba(255,255,255,0.03);
+        border: none;
+        margin-top: 8px;
+    }
+    .row{
+        flex-direction: column;
+        align-items: center;
+    }
+    .container11{
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 480px){
+    h1{ font-size: 26px; }
+    .text-box img{ height: 90px; width: 90px; }
+}
